@@ -146,8 +146,9 @@ app_license = "mit"
 # 	}
 # }
 
-# Prevent Cacellation of Cheque Entry if there are submitted Cheque Movements
-auto_cancel_exempted_doctypes = ["Cheque Movement"]
+# Cheque Movement: Prevent Cacellation of Cheque Entry if there are submitted Cheque Movements
+# Cheque Entry: Allow Cancellation of Cheque Movement without cancelling the Cheque Entry
+auto_cancel_exempted_doctypes = ["Cheque Movement", "Cheque Entry"]
 
 # Scheduled Tasks
 # ---------------

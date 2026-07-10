@@ -19,6 +19,7 @@ class ChequeEntry(AccountsController):
 		self.validate_party_type()
 		self.validate_bank_account()
 		self.validate_settings()
+		self.set_cheque_account()
 		self.validate_cheque_account()
 		self.set_initial_status()
 
@@ -164,24 +165,21 @@ class ChequeEntry(AccountsController):
 
 	#v1 get the initial debit and credit accounts based on the cheque_entry type
 	def get_initial_accounts(self):
-		settings = self.get_settings()
+		'''Get the initial debit and credit accounts based on the cheque_entry type.'''
+		
 		party_account = self.get_party_account()
 
 		if self.cheque_entry_type == "Incoming":
-			cheque_account = self.cheque_account or settings.default_notes_receivable_account
-
 			return {
-				"debit_account": cheque_account,
+				"debit_account": self.cheque_account,
 				"credit_account": party_account,
 				"party_on": "credit",
 			}
 
 		if self.cheque_entry_type == "Outgoing":
-			cheque_account = self.cheque_account or settings.default_notes_payable_account
-
 			return {
 				"debit_account": party_account,
-				"credit_account": cheque_account,
+				"credit_account": self.cheque_account,
 				"party_on": "debit",
 			}
 
@@ -189,6 +187,8 @@ class ChequeEntry(AccountsController):
 
 	#v1 build the GL entries for the cheque_entry based on the initial accounts and the amount
 	def build_gl_map(self):
+		'''Build the GL entries for the cheque_entry based on the initial accounts and the amount.'''
+
 		accounts = self.get_initial_accounts()
 
 		debit_account = accounts["debit_account"]
@@ -237,6 +237,8 @@ class ChequeEntry(AccountsController):
 
 	#v1 make the GL entries for the cheque_entry, either for submission or cancellation
 	def make_gl_entries(self, cancel=0):
+		'''Make the GL entries for the cheque_entry, either for submission or cancellation.'''
+
 		gl_entries = self.build_gl_map()
 
 		if gl_entries:
@@ -244,6 +246,8 @@ class ChequeEntry(AccountsController):
 
 	#v1 set the current status and is_closed fields based on the cheque_entry type
 	def set_submitted_status(self):
+		'''Set the current status and is_closed fields based on the cheque_entry type.'''
+
 		if self.cheque_entry_type == "Incoming":
 			status = "Received"
 		else:
@@ -254,5 +258,28 @@ class ChequeEntry(AccountsController):
 
 	#v1 validate that there are no submitted cheque_entry movements before cancellation
 	def validate_no_submitted_movements(self):
+		'''Validate that there are no submitted cheque_entry movements before cancellation.'''
+
 		if frappe.db.exists("Cheque Movement", {"cheque_entry": self.name, "docstatus": 1}):
 			frappe.throw(_("Cannot cancel cheque entry {0} because it has submitted cheque movements.").format(frappe.bold(self.name)))
+	
+	# v2 set and preserve the actual ledger account used for this cheque
+	# v2 This is important because the default accounts in Cheque Settings may change over time,
+	# v2 but we want to preserve the original accounts used for each cheque entry.
+	# v2 This method should be called before making GL entries to ensure the correct accounts are used.
+	# v2 If the cheque_account is already set, it will not be changed.
+	# v2 If the cheque_account is not set, it will be set based on the cheque_entry_type and the default accounts in Cheque Settings. 
+	def set_cheque_account(self):
+		"""Set and preserve the actual ledger account used for this cheque."""
+
+		if self.cheque_account:
+			return
+
+		settings = self.get_settings()
+
+		if self.cheque_entry_type == "Incoming":
+			self.cheque_account = settings.default_notes_receivable_account
+		elif self.cheque_entry_type == "Outgoing":
+			self.cheque_account = settings.default_notes_payable_account
+		else:
+			frappe.throw(_("Invalid Cheque Entry Type."))

@@ -24,7 +24,6 @@
   "cheque_account",
   "requirements_section",
   "bank_account",
-  "column_break_rlq8",
   "endorsed_to_supplier",
   "references_section",
   "remarks"
@@ -77,7 +76,7 @@
    "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "To Status",
-   "options": "Draft\nReceived\nUnder Collection\nCollected\nBounced\nEndorsed\nReturned\nIssued\nDelivered\nPresented\nCleared\nCancelled",
+   "options": "Received\nUnder Collection\nCollected\nBounced\nEndorsed\nReturned\nIssued\nDelivered\nPresented\nCleared\nCancelled",
    "reqd": 1
   },
   {
@@ -167,10 +166,6 @@
    "label": "Remarks"
   },
   {
-   "fieldname": "column_break_rlq8",
-   "fieldtype": "Column Break"
-  },
-  {
    "fieldname": "column_break_yplu",
    "fieldtype": "Column Break"
   },
@@ -190,7 +185,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-07-09 18:59:51.069044",
+ "modified": "2026-07-10 16:55:01.851791",
  "modified_by": "Administrator",
  "module": "Cheque",
  "name": "Cheque Movement",

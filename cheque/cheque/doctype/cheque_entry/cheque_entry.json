@@ -163,6 +163,7 @@
    "reqd": 1
   },
   {
+   "description": "Select the bank account on which the outgoing cheque is drawn.<br>\nThis bank account will be used automatically when the cheque is cleared.",
    "fieldname": "bank_account",
    "fieldtype": "Link",
    "label": "Bank Account",
@@ -173,6 +174,7 @@
    "fieldtype": "Column Break"
   },
   {
+   "description": "Optional. Select a specific account to record this cheque.<br>\nIf left blank, the default Notes Receivable or Notes Payable account from Cheque Settings will be used.",
    "fieldname": "cheque_account",
    "fieldtype": "Link",
    "label": "Cheque Account",
@@ -188,7 +190,7 @@
    "link_fieldname": "cheque_entry"
   }
  ],
- "modified": "2026-07-09 19:17:09.327715",
+ "modified": "2026-07-10 16:23:17.366950",
  "modified_by": "Administrator",
  "module": "Cheque",
  "name": "Cheque Entry",

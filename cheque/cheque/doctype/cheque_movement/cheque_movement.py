@@ -39,12 +39,12 @@ class ChequeMovement(AccountsController):
 
 	def validate(self):
 		self.validate_posting_date()
-		self.validate_cheque_entry()
 		self.validate_transition()
 		self.validate_requirements()
 		self.validate_settings()
 
 	def before_validate(self):
+		self.validate_cheque_entry()
 		self.set_cheque_snapshot()
 
 	def before_submit(self):
@@ -55,9 +55,6 @@ class ChequeMovement(AccountsController):
 		self.update_cheque_entry_status()
 
 	def before_cancel(self):
-		if frappe.form_dict.get("method") == "frappe.desk.form.linked_with.cancel_all_linked_docs":
-			frappe.throw(_("Please cancel Cheque Movement {0} manually before cancelling Cheque Entry {1}.").format(frappe.bold(self.name), frappe.bold(self.cheque_entry)))
-		
 		self.ignore_linked_doctypes = (
 			"Cheque Entry",
 			"GL Entry",
@@ -118,10 +115,16 @@ class ChequeMovement(AccountsController):
 		self.party_type = cheque_entry.party_type
 		self.party = cheque_entry.party
 		self.from_status = cheque_entry.current_status
-		if cheque_entry.cheque_entry_type == "Incoming":
-			self.cheque_account = (cheque_entry.cheque_account or self.get_settings().default_notes_receivable_account)
-		else:
-			self.cheque_account = (cheque_entry.cheque_account or self.get_settings().default_notes_payable_account)
+		self.cheque_account = cheque_entry.cheque_account
+
+		if not self.cheque_account:
+			frappe.throw(_("Cheque Account is not set in Cheque Entry {0}.").format(frappe.bold(self.cheque_entry)))
+
+		if self.cheque_entry_type == "Outgoing":
+			self.bank_account = cheque_entry.bank_account
+
+		elif (self.cheque_entry_type == "Incoming" and self.from_status == "Under Collection" and self.to_status == "Collected"):
+			self.bank_account = self.get_under_collection_bank_account()
 
 	# validate that the transition from from_status to to_status is allowed based on the cheque entry type
 	def validate_transition(self):
@@ -139,11 +142,11 @@ class ChequeMovement(AccountsController):
 		if self.to_status == "Under Collection" and not self.bank_account:
 			frappe.throw(_("Bank Account is required for movement to Under Collection."))
 
-		if self.to_status == "Collected" and self.bank_account:
-			frappe.throw(_("Bank Account cannot be changed when collecting the cheque."))
+		if self.to_status == "Collected" and not self.bank_account:
+			frappe.throw(_("Bank Account could not be determined from the Under Collection movement."))
 
-		if self.to_status == "Cleared" and self.bank_account:
-			frappe.throw(_("Bank Account cannot be changed when clearing an outgoing cheque."))
+		if self.cheque_entry_type == "Outgoing" and not self.bank_account:
+			frappe.throw(_("Bank Account could not be determined from Cheque Entry {0}.").format(frappe.bold(self.cheque_entry)))
 
 		if self.to_status == "Endorsed" and not self.endorsed_to_supplier:
 			frappe.throw(_("Endorsed To Supplier is required for endorsed cheques."))
