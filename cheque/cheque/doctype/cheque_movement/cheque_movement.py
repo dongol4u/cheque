@@ -3,7 +3,7 @@
 
 import frappe
 from frappe import _
-from frappe.utils import cint, flt
+from frappe.utils import cint, flt, formatdate, getdate
 
 from erpnext.accounts.party import get_party_account
 from erpnext.accounts.general_ledger import make_gl_entries
@@ -39,6 +39,7 @@ class ChequeMovement(AccountsController):
 
 	def validate(self):
 		self.validate_posting_date()
+		self.validate_movement_posting_date()
 		self.validate_transition()
 		self.validate_requirements()
 		self.validate_settings()
@@ -49,6 +50,7 @@ class ChequeMovement(AccountsController):
 
 	def before_submit(self):
 		self.lock_and_validate_current_status()
+		self.validate_movement_posting_date()
 
 	def on_submit(self):
 		self.make_gl_entries()
@@ -567,3 +569,37 @@ class ChequeMovement(AccountsController):
 
 		if actual_status != self.to_status:
 			frappe.throw(_("Cheque Entry {0} status is {1}, expected {2}. Please reload.").format(frappe.bold(self.cheque_entry), frappe.bold(actual_status), frappe.bold(self.to_status),))
+	
+	# Validation Phase added after finishing the code
+	
+	# validate that the movement posting date follows the cheque entry posting date and any previous movements for the same cheque entry
+	def validate_movement_posting_date(self):
+		"""Ensure movement date follows the cheque entry and previous movements."""
+
+		# Get the posting date of the Cheque Entry
+		cheque_entry_posting_date = frappe.db.get_value("Cheque Entry", self.cheque_entry, "posting_date",)
+
+		# Check if the Cheque Entry posting date is set
+		if not cheque_entry_posting_date:
+			frappe.throw(_("Posting Date is not set in Cheque Entry {0}.").format(frappe.bold(self.cheque_entry)))
+
+		# Check if the movement posting date is before the Cheque Entry posting date
+		if getdate(self.posting_date) < getdate(cheque_entry_posting_date):
+			frappe.throw(_("Movement Posting Date cannot be before the Cheque Entry Posting Date {0}.").format(frappe.bold(formatdate(cheque_entry_posting_date))))
+
+		# Get the most recent previous movement for the same Cheque Entry
+		previous_movement = frappe.db.get_value(
+			"Cheque Movement",
+			{
+				"cheque_entry": self.cheque_entry,
+				"docstatus": 1,
+				"name": ["!=", self.name or ""],
+			},
+			["name", "posting_date"],
+			order_by="posting_date desc, creation desc",
+			as_dict=True,
+		)
+
+		# Check if the movement posting date is before the previous movement's posting date
+		if (previous_movement and getdate(self.posting_date) < getdate(previous_movement.posting_date)):
+			frappe.throw(_("Movement Posting Date cannot be before the previous movement {0}, dated {1}.").format(frappe.bold(previous_movement.name), frappe.bold(formatdate(previous_movement.posting_date))))

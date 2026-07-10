@@ -1,0 +1,23 @@
+{
+ "app": "cheque",
+ "bg_color": "blue",
+ "creation": "2026-07-10 18:42:21.566120",
+ "docstatus": 0,
+ "doctype": "Desktop Icon",
+ "hidden": 0,
+ "icon_type": "Link",
+ "idx": 1,
+ "label": "Cheque",
+ "link": "",
+ "link_to": "Cheque",
+ "link_type": "Workspace Sidebar",
+ "modified": "2026-07-10 19:11:33.887420",
+ "modified_by": "Administrator",
+ "name": "Cheque",
+ "owner": "Administrator",
+ "parent_icon": "Accounting",
+ "restrict_removal": 0,
+ "roles": [],
+ "sidebar": "Cheque",
+ "standard": 1
+}

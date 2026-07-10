@@ -122,12 +122,43 @@ class ChequeEntry(AccountsController):
 
 			self.validate_account(account, frappe.unscrub(fieldname))
 
-	# v1 validate that the custom cheque account is valid if set
+	# Validation Phase: validate the cheque account and ensure it matches the cheque entry type
 	def validate_cheque_account(self):
-		"""Validate custom cheque account if set."""
+		"""Validate the cheque account and ensure it matches the cheque entry type."""
 
-		if self.cheque_account:
-			self.validate_account(self.cheque_account, _("Cheque Account"))	
+		if not self.cheque_account:
+			frappe.throw(_("Cheque Account is required."))
+
+		account_details = frappe.db.get_value("Account", self.cheque_account, ["company", "is_group", "disabled", "root_type"], as_dict=True,)
+
+		if not account_details:
+			frappe.throw(_("Account {0} does not exist.").format(frappe.bold(self.cheque_account)))
+
+		if account_details.company != self.company:
+			frappe.throw(_("Cheque Account {0} must belong to company {1}.").format(frappe.bold(self.cheque_account), frappe.bold(self.company)))
+
+		if cint(account_details.is_group):
+			frappe.throw(_("Cheque Account {0} cannot be a group account.").format(frappe.bold(self.cheque_account)))
+
+		if cint(account_details.disabled):
+			frappe.throw(_("Cheque Account {0} cannot be a disabled account.").format(frappe.bold(self.cheque_account)))
+
+		expected_root_type = {"Incoming": "Asset", "Outgoing": "Liability",}.get(self.cheque_entry_type)
+
+		if not expected_root_type:
+			frappe.throw(_("Invalid Cheque Entry Type."))
+
+		if account_details.root_type != expected_root_type:
+			frappe.throw(
+				_(
+					"Cheque Account {0} must have Root Type {1} "
+					"for {2} cheque entries."
+				).format(
+					frappe.bold(self.cheque_account),
+					frappe.bold(expected_root_type),
+					frappe.bold(self.cheque_entry_type),
+				)
+			)
 
 	#v1 validate that the account exists, belongs to the company, is not a group and is not disabled
 	def validate_account(self, account, label):
