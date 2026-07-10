@@ -1,7 +1,7 @@
 {
  "app": "Cheque",
  "charts": [],
- "content": "[]",
+ "content": "[{\"id\":\"LWN_lnV174\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Total Collected\",\"col\":6}},{\"id\":\"iISZ5LPo8y\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Total Cleared\",\"col\":6}},{\"id\":\"ZRmReQs10h\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Incoming Cheques</b></span>\",\"col\":12}},{\"id\":\"8Fr-3_kJzW\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Received\",\"col\":4}},{\"id\":\"37396g1U3t\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Under Collection\",\"col\":4}},{\"id\":\"Z-a_Ev86qQ\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bounced\",\"col\":4}},{\"id\":\"IP3NLfJRzh\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Outgoing Cheques</b></span>\",\"col\":12}},{\"id\":\"lgIkhUK7oY\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Issued\",\"col\":4}},{\"id\":\"7ipX6IGsio\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Presented\",\"col\":4}},{\"id\":\"rm1j1lN30b\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Closed\",\"col\":4}},{\"id\":\"kQuX2KYVY4\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"1Z1aRY1nID\",\"type\":\"card\",\"data\":{\"card_name\":\"Operations\",\"col\":4}},{\"id\":\"pxWzOFaVx0\",\"type\":\"card\",\"data\":{\"card_name\":\"Accounting\",\"col\":4}},{\"id\":\"5w02Wzt2GD\",\"type\":\"card\",\"data\":{\"card_name\":\"Setup\",\"col\":4}}]",
  "creation": "2026-07-10 18:42:37.285999",
  "custom_blocks": [],
  "docstatus": 0,
@@ -13,19 +13,194 @@
  "is_hidden": 0,
  "label": "Cheque",
  "link_type": "DocType",
- "links": [],
- "modified": "2026-07-10 19:16:56.081697",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Operations",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Cheque Entry",
+   "link_count": 0,
+   "link_to": "Cheque Entry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Cheque Movement",
+   "link_count": 0,
+   "link_to": "Cheque Movement",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Accounting",
+   "link_count": 4,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "General Ledger",
+   "link_count": 0,
+   "link_to": "General Ledger",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Payment Reconciliation",
+   "link_count": 0,
+   "link_to": "Payment Reconciliation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Bank Account",
+   "link_count": 0,
+   "link_to": "Bank Account",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Bank",
+   "link_count": 0,
+   "link_to": "Bank",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Setup",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Cheque Settings",
+   "link_count": 0,
+   "link_to": "Cheque Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Customer",
+   "link_count": 0,
+   "link_to": "Customer",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Supplier",
+   "link_count": 0,
+   "link_to": "Supplier",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-07-10 21:38:04.430408",
  "modified_by": "Administrator",
  "module": "Cheque",
  "name": "Cheque",
- "number_cards": [],
+ "number_cards": [
+  {
+   "label": "Total Collected",
+   "number_card_name": "Cheques Collected"
+  },
+  {
+   "label": "Total Cleared",
+   "number_card_name": "Cheques Cleared"
+  }
+ ],
  "owner": "Administrator",
- "parent_page": "Accounting",
  "public": 1,
  "quick_lists": [],
  "roles": [],
- "sequence_id": 23.0,
- "shortcuts": [],
+ "sequence_id": 21.0,
+ "shortcuts": [
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Received",
+   "link_to": "Cheque Entry",
+   "stats_filter": "[[\"Cheque Entry\",\"cheque_entry_type\",\"=\",\"Incoming\"],[\"Cheque Entry\",\"current_status\",\"=\",\"Received\"],[\"Cheque Entry\",\"docstatus\",\"=\",\"1\"]]",
+   "type": "DocType"
+  },
+  {
+   "color": "Red",
+   "doc_view": "List",
+   "label": "Issued",
+   "link_to": "Cheque Entry",
+   "stats_filter": "[[\"Cheque Entry\",\"cheque_entry_type\",\"=\",\"Outgoing\"],[\"Cheque Entry\",\"current_status\",\"=\",\"Issued\"],[\"Cheque Entry\",\"docstatus\",\"=\",\"1\"]]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Under Collection",
+   "link_to": "Cheque Entry",
+   "stats_filter": "[[\"Cheque Entry\",\"cheque_entry_type\",\"=\",\"Incoming\"],[\"Cheque Entry\",\"current_status\",\"=\",\"Under Collection\"],[\"Cheque Entry\",\"docstatus\",\"=\",\"1\"]]",
+   "type": "DocType"
+  },
+  {
+   "color": "Pink",
+   "doc_view": "List",
+   "label": "Bounced",
+   "link_to": "Cheque Entry",
+   "stats_filter": "[[\"Cheque Entry\",\"cheque_entry_type\",\"=\",\"Incoming\"],[\"Cheque Entry\",\"current_status\",\"=\",\"Bounced\"],[\"Cheque Entry\",\"docstatus\",\"=\",\"1\"]]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Presented",
+   "link_to": "Cheque Entry",
+   "stats_filter": "[[\"Cheque Entry\",\"cheque_entry_type\",\"=\",\"Incoming\"],[\"Cheque Entry\",\"current_status\",\"=\",\"Presented\"],[\"Cheque Entry\",\"docstatus\",\"=\",\"1\"]]",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "label": "Closed",
+   "link_to": "Cheque Entry",
+   "stats_filter": "[[\"Cheque Entry\",\"docstatus\",\"=\",\"1\"],[\"Cheque Entry\",\"is_closed\",\"=\",1]]",
+   "type": "DocType"
+  }
+ ],
  "title": "Cheque",
  "type": "Workspace"
 }
