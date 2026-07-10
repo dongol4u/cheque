@@ -24,8 +24,11 @@
   "cheque_account",
   "references_section",
   "remarks",
+  "tab_break_drv4",
   "control_section",
+  "journal_entry",
   "is_closed",
+  "column_break_jwmf",
   "last_movement",
   "last_movement_date"
  ],
@@ -114,8 +117,7 @@
   },
   {
    "fieldname": "references_section",
-   "fieldtype": "Section Break",
-   "label": "References"
+   "fieldtype": "Section Break"
   },
   {
    "fieldname": "remarks",
@@ -179,6 +181,23 @@
    "fieldtype": "Link",
    "label": "Cheque Account",
    "options": "Account"
+  },
+  {
+   "fieldname": "journal_entry",
+   "fieldtype": "Link",
+   "label": "Initial Journal Entry",
+   "no_copy": 1,
+   "options": "Journal Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_jwmf",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tab_break_drv4",
+   "fieldtype": "Tab Break",
+   "label": "More Info"
   }
  ],
  "grid_page_length": 50,
@@ -190,7 +209,7 @@
    "link_fieldname": "cheque_entry"
   }
  ],
- "modified": "2026-07-10 16:23:17.366950",
+ "modified": "2026-07-11 01:56:02.479808",
  "modified_by": "Administrator",
  "module": "Cheque",
  "name": "Cheque Entry",

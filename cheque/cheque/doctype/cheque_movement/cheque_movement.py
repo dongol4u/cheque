@@ -3,11 +3,10 @@
 
 import frappe
 from frappe import _
+from frappe.model.document import Document
 from frappe.utils import cint, flt, formatdate, getdate
 
 from erpnext.accounts.party import get_party_account
-from erpnext.accounts.general_ledger import make_gl_entries
-from erpnext.controllers.accounts_controller import AccountsController
 
 # code step 1 
 
@@ -35,7 +34,7 @@ CLOSED_STATUSES = {
 }
 
 
-class ChequeMovement(AccountsController):
+class ChequeMovement(Document):
 
 	def validate(self):
 		self.validate_posting_date()
@@ -53,13 +52,18 @@ class ChequeMovement(AccountsController):
 		self.validate_movement_posting_date()
 
 	def on_submit(self):
-		self.make_gl_entries()
+		journal_entry = self.create_journal_entry_if_required()
+
+		if journal_entry:
+			self.db_set("journal_entry", journal_entry.name)
+		
 		self.update_cheque_entry_status()
 
 	def before_cancel(self):
 		self.ignore_linked_doctypes = (
 			"Cheque Entry",
 			"GL Entry",
+			"Journal Entry",
 			"Payment Ledger Entry",
 			"Repost Payment Ledger",
 			"Repost Payment Ledger Items",
@@ -73,7 +77,7 @@ class ChequeMovement(AccountsController):
 
 	def on_cancel(self):
 		self.lock_and_validate_current_status_for_cancel()
-		self.make_gl_entries(cancel=1)
+		self.cancel_journal_entry_if_required()
 		self.restore_cheque_entry_status()
 
 	# validate that the posting date is provided
@@ -245,11 +249,18 @@ class ChequeMovement(AccountsController):
 
 		return get_party_account(self.party_type, self.party, self.company)
 
-	# get the endorsed supplier account based on the endorsed_to_supplier and company
+	# get the endorsed supplier account based on the endorsed_to_supplier and company and make sure the account type is "Payable"
 	def get_endorsed_supplier_account(self):
-		'''Get the endorsed supplier account based on the endorsed_to_supplier and company.'''
+		"""Return the payable account of the endorsed supplier."""
 
-		return get_party_account("Supplier", self.endorsed_to_supplier, self.company)
+		account = get_party_account("Supplier", self.endorsed_to_supplier, self.company)
+
+		account_type = frappe.db.get_value("Account", account, "account_type")
+
+		if account_type != "Payable":
+			frappe.throw(_("Account {0} for supplier {1} must be a Payable account.").format(frappe.bold(account), frappe.bold(self.endorsed_to_supplier)))
+
+		return account																
 
 	# get the bank GL account based on the bank account and cheque entry type
 	def get_bank_gl_account(self):
@@ -304,7 +315,7 @@ class ChequeMovement(AccountsController):
 
 		return bank_account
 	
-	# code continues with more methods for GL entries and updating cheque entry status, but this is the core structure of the ChequeMovement class.
+	# code continues with more methods for Journal entries and updating cheque entry status, but this is the core structure of the ChequeMovement class.
 	#==============================================================================================================================================#
 	
 	# determine the accounting rule for the current movement based on the cheque entry type and status transition
@@ -396,7 +407,6 @@ class ChequeMovement(AccountsController):
 		if account_key in ("default_notes_receivable_account", "default_notes_payable_account"):
 			return self.cheque_account
 
-		settings = self.get_settings()
 
 		if account_key == "party_account":
 			return self.get_party_account()
@@ -407,6 +417,7 @@ class ChequeMovement(AccountsController):
 		if account_key == "bank_account":
 			return self.get_bank_gl_account()
 
+		settings = self.get_settings()
 		account = settings.get(account_key)
 
 		if not account:
@@ -415,88 +426,137 @@ class ChequeMovement(AccountsController):
 		self.validate_account(account, frappe.unscrub(account_key))
 		return account
 
-	# build the GL entries for the current movement based on the accounting rule and resolved accounts
-	def build_gl_map(self):
-		'''Build the GL entries for the current movement based on the accounting rule and resolved accounts.'''
+
+
+
+
+
+	#v3
+	def build_journal_entry_accounts(self):
+		"""Build Journal Entry Account rows for the cheque movement."""
 
 		rule = self.get_accounting_rule()
 
-		# Some valid movements do not create GL entries, like Issued → Delivered.
+		# Movements without accounting impact, such as Issued → Delivered.
 		if not rule:
 			return []
 
 		debit_account = self.resolve_account(rule["debit"])
 		credit_account = self.resolve_account(rule["credit"])
 		party_on = rule.get("party_on")
-
-		gl_entries = []
+		amount = flt(self.amount)
 
 		debit_row = {
-			"posting_date": self.posting_date,
 			"account": debit_account,
-			"against": self.get_against_value(credit_account, party_on, "debit"),
-			"debit": flt(self.amount),
-			"debit_in_account_currency": flt(self.amount),
-			"cost_center": None,
-			"remarks": self.remarks,
+			"debit_in_account_currency": amount,
+			"credit_in_account_currency": 0,
 		}
 
 		if party_on == "debit":
-			debit_row.update(self.get_party_fields_for_side("debit"))
-
-		gl_entries.append(self.get_gl_dict(debit_row, item=self))
+			debit_row.update(self.get_journal_party_fields("debit"))
 
 		credit_row = {
-			"posting_date": self.posting_date,
 			"account": credit_account,
-			"against": self.get_against_value(debit_account, party_on, "credit"),
-			"credit": flt(self.amount),
-			"credit_in_account_currency": flt(self.amount),
-			"cost_center": None,
-			"remarks": self.remarks,
+			"debit_in_account_currency": 0,
+			"credit_in_account_currency": amount,
 		}
 
 		if party_on == "credit":
-			credit_row.update(self.get_party_fields_for_side("credit"))
+			credit_row.update(self.get_journal_party_fields("credit"))
 
-		gl_entries.append(self.get_gl_dict(credit_row, item=self))
+		return [debit_row, credit_row]
 
-		return gl_entries
-
-	# get the party fields for a given side (debit or credit) based on the movement's status and party type
-	def get_party_fields_for_side(self, side):
-		'''Get the party fields for a given side (debit or credit) based on the movement's status and party type.'''
+	#v3 
+	def get_journal_party_fields(self, side):
+		"""Return party fields for the party row in the Journal Entry."""
 
 		if self.to_status == "Endorsed" and side == "debit":
 			return {
 				"party_type": "Supplier",
 				"party": self.endorsed_to_supplier,
+				"is_advance": "No",
 			}
 
 		return {
 			"party_type": self.party_type,
 			"party": self.party,
+			"is_advance": "No",
 		}
 
-	# get the against value for a given account based on the party_on and side
-	def get_against_value(self, opposite_account, party_on, side):
-		'''Get the against value for a given account based on the party_on and side.'''
+	#v3
+	def create_journal_entry_if_required(self):
+		"""Create and submit a Journal Entry when the movement has accounting impact."""
 
-		if party_on and party_on != side:
-			if self.to_status == "Endorsed":
-				return self.endorsed_to_supplier
-			return self.party
+		accounts = self.build_journal_entry_accounts()
 
-		return opposite_account
+		if not accounts:
+			return None
 
-	# make the GL entries for the current movement, with options to cancel and merge entries
-	def make_gl_entries(self, cancel=0):
-		'''Make the GL entries for the current movement, with options to cancel and merge entries.'''
+		if self.journal_entry:
+			frappe.throw(_("Journal Entry {0} is already linked to this cheque movement.").format(frappe.bold(self.journal_entry)))
 
-		gl_entries = self.build_gl_map()
+		default_remark = _(
+			"Cheque Movement {0}: from {1} to {2} - Cheque No. {3}").format(self.name, self.from_status, self.to_status, self.cheque_no,)
 
-		if gl_entries:
-			make_gl_entries(gl_entries, cancel=cancel, merge_entries=True, update_outstanding="Yes")
+		journal_entry = frappe.get_doc(
+			{
+				"doctype": "Journal Entry",
+				"voucher_type": "Journal Entry",
+				"company": self.company,
+				"posting_date": self.posting_date,
+				"user_remark": self.remarks or default_remark,
+				"accounts": accounts,
+			}
+		)
+		
+		journal_entry.flags.ignore_permissions = True
+		journal_entry.insert()
+		journal_entry.submit()
+
+		return journal_entry
+
+	#v3
+	def cancel_journal_entry_if_required(self):
+		"""Cancel the Journal Entry linked to this cheque movement."""
+
+		# Issued → Delivered has no accounting impact and no Journal Entry.
+		if not self.journal_entry:
+			rule = self.get_accounting_rule()
+
+			if not rule:
+				return
+
+			frappe.throw(_("No Journal Entry is linked to cheque movement {0}.").format(frappe.bold(self.name)))
+
+		journal_entry = frappe.get_doc("Journal Entry", self.journal_entry)
+
+		if journal_entry.docstatus == 1:
+			journal_entry.ignore_linked_doctypes = ("Cheque Movement", "Cheque Entry")
+			journal_entry.cancel()
+
+		elif journal_entry.docstatus == 2:
+			frappe.throw(_("Journal Entry {0} is already cancelled.").format(frappe.bold(journal_entry.name)))
+
+		else:
+			frappe.throw(_("Journal Entry {0} must be submitted before it can be cancelled.").format(frappe.bold(journal_entry.name)))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
 
 	# update the Cheque Entry's status and closed flag based on the movement's to_status
 	def update_cheque_entry_status(self):

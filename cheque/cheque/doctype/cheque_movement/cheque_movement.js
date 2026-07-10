@@ -85,7 +85,6 @@ async function load_cheque_entry_details(frm) {
 
 	set_requirement_fields(frm);
 
-	// Save and server validation will resolve the effective cheque account.
 }
 
 

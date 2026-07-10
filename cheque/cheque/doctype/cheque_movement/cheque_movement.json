@@ -26,6 +26,7 @@
   "bank_account",
   "endorsed_to_supplier",
   "references_section",
+  "journal_entry",
   "remarks"
  ],
  "fields": [
@@ -155,7 +156,6 @@
    "options": "Supplier"
   },
   {
-   "collapsible": 1,
    "fieldname": "references_section",
    "fieldtype": "Section Break",
    "label": "References"
@@ -179,13 +179,21 @@
    "label": "Cheque Account",
    "options": "Account",
    "read_only": 1
+  },
+  {
+   "fieldname": "journal_entry",
+   "fieldtype": "Link",
+   "label": "Journal Entry",
+   "no_copy": 1,
+   "options": "Journal Entry",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-07-10 16:55:01.851791",
+ "modified": "2026-07-11 01:46:28.211743",
  "modified_by": "Administrator",
  "module": "Cheque",
  "name": "Cheque Movement",

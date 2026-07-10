@@ -3,14 +3,12 @@
 
 import frappe
 from frappe import _
+from frappe.model.document import Document
 from frappe.utils import cint, flt
 
 from erpnext.accounts.party import get_party_account
-from erpnext.accounts.general_ledger import make_gl_entries
-from erpnext.controllers.accounts_controller import AccountsController
 
-
-class ChequeEntry(AccountsController):
+class ChequeEntry(Document):
 
 	#v1 validate the cheque_entry before saving
 	def validate(self):
@@ -27,15 +25,18 @@ class ChequeEntry(AccountsController):
 	def before_submit(self):
 		self.validate_initial_status()
 
-	#v1 make GL entries for submission and set the current status and is_closed fields based on the cheque_entry type
+	#v3 create the journal entry for the cheque_entry and set the journal_entry field
 	def on_submit(self):
-		self.make_gl_entries()
+		journal_entry = self.create_journal_entry()
+		self.db_set("journal_entry", journal_entry.name)
 		self.set_submitted_status()
 
 	#v1 validate that there are no submitted cheque_entry movements before cancellation	
 	def before_cancel(self):
 		self.ignore_linked_doctypes = (
 			"GL Entry",
+			"Journal Entry",
+			"Payment Entry",
 			"Payment Ledger Entry",
 			"Repost Payment Ledger",
 			"Repost Payment Ledger Items",
@@ -47,9 +48,9 @@ class ChequeEntry(AccountsController):
 		)
 		self.validate_no_submitted_movements()
 
-	#v1 make GL entries for cancellation and set the current status to Cancelled and is_closed to 1
+	#v3 cancel the journal entry and set the current status to Cancelled and is_closed to 1
 	def on_cancel(self):
-		self.make_gl_entries(cancel=1)
+		self.cancel_journal_entry()
 		self.db_set("current_status", "Cancelled")
 		self.db_set("is_closed", 1)
 
@@ -194,86 +195,92 @@ class ChequeEntry(AccountsController):
 	def get_party_account(self):
 		return get_party_account(self.party_type, self.party, self.company)
 
-	#v1 get the initial debit and credit accounts based on the cheque_entry type
-	def get_initial_accounts(self):
-		'''Get the initial debit and credit accounts based on the cheque_entry type.'''
+	#v3 build the journal entry accounts for the initial cheque transaction
+	def build_journal_entry_accounts(self):
+		"""Build Journal Entry Account rows for the initial cheque transaction."""
 		
 		party_account = self.get_party_account()
+		amount = flt(self.amount)
 
 		if self.cheque_entry_type == "Incoming":
-			return {
-				"debit_account": self.cheque_account,
-				"credit_account": party_account,
-				"party_on": "credit",
-			}
+			return [
+				{
+					"account": self.cheque_account,
+					"debit_in_account_currency": amount,
+					"credit_in_account_currency": 0,
+				},
+				{
+					"account": party_account,
+					"party_type": "Customer",
+					"party": self.party,
+					"debit_in_account_currency": 0,
+					"credit_in_account_currency": amount,
+					"is_advance": "No",
+				},
+			]
 
 		if self.cheque_entry_type == "Outgoing":
-			return {
-				"debit_account": party_account,
-				"credit_account": self.cheque_account,
-				"party_on": "debit",
-			}
+			return [
+				{
+					"account": party_account,
+					"party_type": "Supplier",
+					"party": self.party,
+					"debit_in_account_currency": amount,
+					"credit_in_account_currency": 0,
+					"is_advance": "No",
+				},
+				{
+					"account": self.cheque_account,
+					"debit_in_account_currency": 0,
+					"credit_in_account_currency": amount,
+				},
+			]
 
 		frappe.throw(_("Invalid Cheque Entry Type."))
+	
+	#v3 create and submit the journal entry for the cheque_entry
+	def create_journal_entry(self):
+		"""Create and submit the Journal Entry for this cheque entry."""
 
-	#v1 build the GL entries for the cheque_entry based on the initial accounts and the amount
-	def build_gl_map(self):
-		'''Build the GL entries for the cheque_entry based on the initial accounts and the amount.'''
+		if self.journal_entry:
+			frappe.throw(_("Journal Entry {0} is already linked to this cheque entry.").format(frappe.bold(self.journal_entry)))
 
-		accounts = self.get_initial_accounts()
+		journal_entry = frappe.get_doc(
+			{
+				"doctype": "Journal Entry",
+				"voucher_type": "Journal Entry",
+				"company": self.company,
+				"posting_date": self.posting_date,
+				"user_remark": self.remarks or _("Cheque Entry {0} - Cheque No. {1}").format(self.name, self.cheque_no),
+				"accounts": self.build_journal_entry_accounts(),
+			}
+		)
 
-		debit_account = accounts["debit_account"]
-		credit_account = accounts["credit_account"]
-		party_on = accounts.get("party_on")
+		journal_entry.flags.ignore_permissions = True
+		journal_entry.insert()
+		journal_entry.submit()
 
-		gl_entries = []
+		return journal_entry
 
-		debit_row = {
-			"posting_date": self.posting_date,
-			"account": debit_account,
-			"against": self.party if party_on == "credit" else credit_account,
-			"debit": flt(self.amount),
-			"debit_in_account_currency": flt(self.amount),
-			"cost_center": None,
-			"remarks": self.remarks,
-		}
+	#v3 cancel the journal entry linked to the cheque_entry
+	def cancel_journal_entry(self):
+		"""Cancel the submitted Journal Entry linked to this cheque entry."""
 
-		if party_on == "debit":
-			debit_row.update({
-				"party_type": self.party_type,
-				"party": self.party,
-			})
+		if not self.journal_entry:
+			frappe.throw(_("No Journal Entry is linked to cheque entry {0}.").format(frappe.bold(self.name)))
 
-		gl_entries.append(self.get_gl_dict(debit_row, item=self))
+		journal_entry = frappe.get_doc("Journal Entry", self.journal_entry)
 
-		credit_row = {
-			"posting_date": self.posting_date,
-			"account": credit_account,
-			"against": self.party if party_on == "debit" else debit_account,
-			"credit": flt(self.amount),
-			"credit_in_account_currency": flt(self.amount),
-			"cost_center": None,
-			"remarks": self.remarks,
-		}
-
-		if party_on == "credit":
-			credit_row.update({
-				"party_type": self.party_type,
-				"party": self.party,
-			})
-
-		gl_entries.append(self.get_gl_dict(credit_row, item=self))
-
-		return gl_entries
-
-	#v1 make the GL entries for the cheque_entry, either for submission or cancellation
-	def make_gl_entries(self, cancel=0):
-		'''Make the GL entries for the cheque_entry, either for submission or cancellation.'''
-
-		gl_entries = self.build_gl_map()
-
-		if gl_entries:
-			make_gl_entries(gl_entries, cancel=cancel, merge_entries=True, update_outstanding="Yes")
+		if journal_entry.docstatus == 1:
+			#v3 ignore linked doctypes to avoid circular dependency issues when cancelling the journal entry
+			#ا نضيفها الآن دون تجربة. نجرب السلوك الطبيعي أولًا، وإذا ظهرت رسالة Link Validation نضيفها بصورة محسوبة.
+			
+			# journal_entry.ignore_linked_doctypes = ("Cheque Entry",)
+			journal_entry.cancel()
+		elif journal_entry.docstatus == 2:
+			frappe.throw(_("Journal Entry {0} is already cancelled.").format(frappe.bold(journal_entry.name)))
+		else:
+			frappe.throw(_("Journal Entry {0} must be submitted before it can be cancelled.").format(frappe.bold(journal_entry.name)))
 
 	#v1 set the current status and is_closed fields based on the cheque_entry type
 	def set_submitted_status(self):
@@ -286,6 +293,7 @@ class ChequeEntry(AccountsController):
 
 		self.db_set("current_status", status)
 		self.db_set("is_closed", 0)
+
 
 	#v1 validate that there are no submitted cheque_entry movements before cancellation
 	def validate_no_submitted_movements(self):
