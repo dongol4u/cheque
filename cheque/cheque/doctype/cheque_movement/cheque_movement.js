@@ -38,7 +38,11 @@ frappe.ui.form.on("Cheque Movement", {
 	to_status(frm) {
 		set_requirement_fields(frm);
 	},
+	
 });
+
+
+
 
 
 function set_cheque_entry_query(frm) {
@@ -151,3 +155,5 @@ function clear_cheque_snapshot(frm) {
 		endorsed_to_supplier: "",
 	});
 }
+
+

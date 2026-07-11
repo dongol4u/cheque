@@ -1,0 +1,29 @@
+[33mcommit 1b293702441e6eea9647cfd944259f6d29a27398[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m)[m
+Author: dongol4u <dongol4u@gmail.com>
+Date:   Sat Jul 11 02:24:05 2026 +0300
+
+    feat: App changed to Journal Entry
+
+[33mcommit 1884fba18dd20492f606f9a25b2848366765aafb[m
+Author: dongol4u <dongol4u@gmail.com>
+Date:   Fri Jul 10 22:12:22 2026 +0300
+
+    feat: workspace finished but version not shows entries in payment reconcilition
+
+[33mcommit 6fdee1f3cd8692b6b7c743ee7f19435bcc7a90fa[m
+Author: dongol4u <dongol4u@gmail.com>
+Date:   Fri Jul 10 19:42:17 2026 +0300
+
+    feat: complete cheque lifecycle validations
+
+[33mcommit cd68115b78870f2d0240097033743d18608a840c[m
+Author: dongol4u <dongol4u@gmail.com>
+Date:   Fri Jul 10 18:00:16 2026 +0300
+
+    Business Logic Done Doctype.py, js, json verified and edited, also code is tried in all cheque status creation, movement, cancellation and all is working fine
+
+[33mcommit 0b651d779e9c9192afa664668fd33f62e3c38425[m
+Author: dongol4u <dongol4u@gmail.com>
+Date:   Fri Jul 10 14:41:49 2026 +0300
+
+    App working and tested but need to adjust UI and buttons
