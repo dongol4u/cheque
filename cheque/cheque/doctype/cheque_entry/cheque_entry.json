@@ -11,6 +11,7 @@
   "cheque_entry_type",
   "posting_date",
   "current_status",
+  "is_closed",
   "column_break_pkiw",
   "cheque_no",
   "cheque_date",
@@ -24,11 +25,8 @@
   "cheque_account",
   "references_section",
   "remarks",
-  "tab_break_drv4",
-  "control_section",
+  "connections_tab",
   "journal_entry",
-  "is_closed",
-  "column_break_jwmf",
   "last_movement",
   "last_movement_date"
  ],
@@ -83,7 +81,6 @@
    "default": "Draft",
    "fieldname": "current_status",
    "fieldtype": "Select",
-   "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Current Status",
    "options": "Draft\nReceived\nUnder Collection\nCollected\nBounced\nEndorsed\nReturned\nIssued\nDelivered\nPresented\nCleared\nCancelled",
@@ -125,11 +122,6 @@
    "label": "Remarks"
   },
   {
-   "fieldname": "control_section",
-   "fieldtype": "Section Break",
-   "label": "Control"
-  },
-  {
    "default": "0",
    "fieldname": "is_closed",
    "fieldtype": "Check",
@@ -168,6 +160,7 @@
    "description": "Select the bank account on which the outgoing cheque is drawn.<br>\nThis bank account will be used automatically when the cheque is cleared.",
    "fieldname": "bank_account",
    "fieldtype": "Link",
+   "in_standard_filter": 1,
    "label": "Bank Account",
    "options": "Bank Account"
   },
@@ -191,25 +184,17 @@
    "read_only": 1
   },
   {
-   "fieldname": "column_break_jwmf",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "tab_break_drv4",
+   "fieldname": "connections_tab",
    "fieldtype": "Tab Break",
-   "label": "More Info"
+   "label": "Connections",
+   "show_dashboard": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
- "links": [
-  {
-   "link_doctype": "Cheque Movement",
-   "link_fieldname": "cheque_entry"
-  }
- ],
- "modified": "2026-07-11 01:56:02.479808",
+ "links": [],
+ "modified": "2026-07-12 02:48:29.180321",
  "modified_by": "Administrator",
  "module": "Cheque",
  "name": "Cheque Entry",

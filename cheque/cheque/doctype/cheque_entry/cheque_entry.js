@@ -69,21 +69,22 @@ const ACTION_LABELS = {
 
 
 frappe.ui.form.on("Cheque Entry", {
-
 	refresh(frm) {
 		set_bank_account_field(frm);
 		set_status_indicator(frm);
 		set_status_intro(frm);
 		add_cheque_action_buttons(frm);
+		add_reference_buttons(frm);
 	},
 
 	cheque_entry_type(frm) {
 		set_bank_account_field(frm);
-
+		
 		if (frm.doc.cheque_entry_type === "Incoming") {
 			frm.set_value("bank_account", null);
 		}
 	},
+
 });
 
 
@@ -229,4 +230,78 @@ function set_bank_account_field(frm) {
 		"bank_account",
 		is_outgoing
 	);
+}
+
+function add_reference_buttons(frm) {
+	if (frm.doc.journal_entry) {
+		frm.add_custom_button(
+			__("Open Journal Entry"),
+			() => {
+				frappe.set_route(
+					"Form",
+					"Journal Entry",
+					frm.doc.journal_entry
+				);
+			},
+			__("View")
+		);
+	}
+
+	if (!frm.is_new()) {
+		frm.add_custom_button(
+			__("Cheque Movements"),
+			() => {
+				frappe.set_route(
+					"List",
+					"Cheque Movement",
+					"List",
+					{
+						cheque_entry: frm.doc.name,
+					}
+				);
+			},
+			__("View")
+		);
+	}
+
+	if (frm.doc.docstatus > 0) {
+		frm.add_custom_button(
+			__("General Ledger"),
+			() => {
+				frappe.route_options = {
+					voucher_no: frm.doc.journal_entry,
+					from_date: frm.doc.posting_date,
+					to_date: frappe.datetime.get_today(),
+					company: frm.doc.company,
+					show_cancelled_entries:
+						frm.doc.docstatus === 2,
+				};
+
+				frappe.set_route(
+					"query-report",
+					"General Ledger"
+				);
+			},
+			__("View")
+		);
+	}
+	
+	if (frm.doc.journal_entry) {
+	frm.add_custom_button(
+		__("Payment Ledger"),
+		() => {
+			frappe.route_options = {
+				voucher_no: frm.doc.journal_entry,
+				company: frm.doc.company,
+			};
+
+			frappe.set_route(
+				"List",
+				"Payment Ledger Entry",
+				"List"
+			);
+		},
+		__("View")
+	);
+}
 }

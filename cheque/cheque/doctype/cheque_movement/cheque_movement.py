@@ -426,11 +426,6 @@ class ChequeMovement(Document):
 		self.validate_account(account, frappe.unscrub(account_key))
 		return account
 
-
-
-
-
-
 	#v3
 	def build_journal_entry_accounts(self):
 		"""Build Journal Entry Account rows for the cheque movement."""
@@ -539,24 +534,6 @@ class ChequeMovement(Document):
 
 		else:
 			frappe.throw(_("Journal Entry {0} must be submitted before it can be cancelled.").format(frappe.bold(journal_entry.name)))
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-	
-
-
 
 	# update the Cheque Entry's status and closed flag based on the movement's to_status
 	def update_cheque_entry_status(self):

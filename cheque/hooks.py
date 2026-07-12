@@ -260,3 +260,8 @@ auto_cancel_exempted_doctypes = ["Cheque Movement", "Cheque Entry"]
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+additional_timeline_content = {
+	"Cheque Entry": [
+		"cheque.cheque.doctype.cheque_entry.cheque_entry_timeline.get_cheque_timeline"
+	]
+}
