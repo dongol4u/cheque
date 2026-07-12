@@ -1,7 +1,7 @@
 {
  "app": "Cheque",
  "charts": [],
- "content": "[{\"id\":\"LWN_lnV174\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Total Collected\",\"col\":6}},{\"id\":\"iISZ5LPo8y\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Total Cleared\",\"col\":6}},{\"id\":\"ZRmReQs10h\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Incoming Cheques</b></span>\",\"col\":12}},{\"id\":\"8Fr-3_kJzW\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Received\",\"col\":4}},{\"id\":\"37396g1U3t\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Under Collection\",\"col\":4}},{\"id\":\"Z-a_Ev86qQ\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bounced\",\"col\":4}},{\"id\":\"IP3NLfJRzh\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Outgoing Cheques</b></span>\",\"col\":12}},{\"id\":\"lgIkhUK7oY\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Issued\",\"col\":6}},{\"id\":\"7ipX6IGsio\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Presented\",\"col\":6}},{\"id\":\"kQuX2KYVY4\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"1Z1aRY1nID\",\"type\":\"card\",\"data\":{\"card_name\":\"Operations\",\"col\":4}},{\"id\":\"pxWzOFaVx0\",\"type\":\"card\",\"data\":{\"card_name\":\"Accounting\",\"col\":4}},{\"id\":\"5w02Wzt2GD\",\"type\":\"card\",\"data\":{\"card_name\":\"Setup\",\"col\":4}}]",
+ "content": "[{\"id\":\"LWN_lnV174\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Total Collected\",\"col\":6}},{\"id\":\"iISZ5LPo8y\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Total Cleared\",\"col\":6}},{\"id\":\"ZRmReQs10h\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Incoming Cheques</b></span>\",\"col\":12}},{\"id\":\"8Fr-3_kJzW\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Received\",\"col\":4}},{\"id\":\"37396g1U3t\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Under Collection\",\"col\":4}},{\"id\":\"Z-a_Ev86qQ\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bounced\",\"col\":4}},{\"id\":\"IP3NLfJRzh\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Outgoing Cheques</b></span>\",\"col\":12}},{\"id\":\"lgIkhUK7oY\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Issued\",\"col\":6}},{\"id\":\"7ipX6IGsio\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Presented\",\"col\":6}},{\"id\":\"kQuX2KYVY4\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"1Z1aRY1nID\",\"type\":\"card\",\"data\":{\"card_name\":\"Operations\",\"col\":3}},{\"id\":\"_6YZIkWrGc\",\"type\":\"card\",\"data\":{\"card_name\":\"Reports\",\"col\":3}},{\"id\":\"pxWzOFaVx0\",\"type\":\"card\",\"data\":{\"card_name\":\"Accounting\",\"col\":3}},{\"id\":\"5w02Wzt2GD\",\"type\":\"card\",\"data\":{\"card_name\":\"Setup\",\"col\":3}}]",
  "creation": "2026-07-10 18:42:37.285999",
  "custom_blocks": [],
  "docstatus": 0,
@@ -130,9 +130,38 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Cheques Due Today",
+   "link_count": 0,
+   "link_to": "Cheques Due Today",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Overdue Open Cheques",
+   "link_count": 0,
+   "link_to": "Overdue Open Cheques",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
   }
  ],
- "modified": "2026-07-11 02:56:41.620484",
+ "modified": "2026-07-12 17:06:58.866110",
  "modified_by": "Administrator",
  "module": "Cheque",
  "name": "Cheque",
@@ -149,7 +178,11 @@
  "owner": "Administrator",
  "public": 1,
  "quick_lists": [],
- "roles": [],
+ "roles": [
+  {
+   "role": "System Manager"
+  }
+ ],
  "sequence_id": 21.0,
  "shortcuts": [
   {

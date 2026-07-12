@@ -1,0 +1,165 @@
+{
+ "add_total_row": 1,
+ "add_translate_data": 0,
+ "columns": [
+  {
+   "fieldname": "cheque_entry",
+   "fieldtype": "Link",
+   "label": "Cheque Entry",
+   "options": "Cheque Entry",
+   "width": 0
+  },
+  {
+   "fieldname": "cheque_entry_type",
+   "fieldtype": "Data",
+   "label": "Entry Type",
+   "width": 0
+  },
+  {
+   "fieldname": "current_status",
+   "fieldtype": "Select",
+   "label": "Current Status",
+   "options": " Received Under Collection Bounced Issued Delivered Presented",
+   "width": 0
+  },
+  {
+   "fieldname": "cheque_no",
+   "fieldtype": "Data",
+   "label": "Cheque No",
+   "width": 0
+  },
+  {
+   "fieldname": "cheque_date",
+   "fieldtype": "Date",
+   "label": "Cheque Date",
+   "width": 0
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Amount",
+   "width": 0
+  },
+  {
+   "fieldname": "cheque_account",
+   "fieldtype": "Link",
+   "label": "Cheque Account",
+   "options": "Account",
+   "width": 0
+  },
+  {
+   "fieldname": "bank_account",
+   "fieldtype": "Link",
+   "label": "Bank Account",
+   "options": "Bank Account",
+   "width": 0
+  },
+  {
+   "fieldname": "party_type",
+   "fieldtype": "Data",
+   "label": "Party Type",
+   "options": "",
+   "width": 0
+  },
+  {
+   "fieldname": "party",
+   "fieldtype": "Dynamic Link",
+   "label": "Party",
+   "options": "party_type",
+   "width": 0
+  },
+  {
+   "fieldname": "last_movement",
+   "fieldtype": "Link",
+   "label": "Last Movement",
+   "options": "Cheque Movement",
+   "width": 0
+  },
+  {
+   "fieldname": "last_movement_date",
+   "fieldtype": "Date",
+   "label": "Last Movement Date",
+   "width": 0
+  }
+ ],
+ "creation": "2026-07-12 15:29:50.049997",
+ "disable_prepared_report_automation": 0,
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "filters": [
+  {
+   "default": "",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "mandatory": 1,
+   "options": "Company",
+   "wildcard_filter": 0
+  },
+  {
+   "fieldname": "cheque_entry_type",
+   "fieldtype": "Select",
+   "label": "Entry Type",
+   "mandatory": 0,
+   "options": "\nIncoming\nOutgoing",
+   "wildcard_filter": 0
+  },
+  {
+   "fieldname": "current_status",
+   "fieldtype": "Select",
+   "label": "Current Status",
+   "mandatory": 0,
+   "options": "\nReceived\nUnder Collection\nBounced\nIssued\nDelivered\nPresented",
+   "wildcard_filter": 0
+  },
+  {
+   "fieldname": "party_type",
+   "fieldtype": "Select",
+   "label": "Party Type",
+   "mandatory": 0,
+   "options": "\nCustomer\nSupplier",
+   "wildcard_filter": 0
+  },
+  {
+   "fieldname": "party",
+   "fieldtype": "Dynamic Link",
+   "label": "Party",
+   "mandatory": 0,
+   "options": "party_type",
+   "wildcard_filter": 0
+  },
+  {
+   "fieldname": "bank_account",
+   "fieldtype": "Link",
+   "label": "Bank Account",
+   "mandatory": 0,
+   "options": "Bank Account",
+   "wildcard_filter": 0
+  }
+ ],
+ "idx": 0,
+ "is_standard": "Yes",
+ "letter_head": null,
+ "modified": "2026-07-12 16:58:39.890121",
+ "modified_by": "Administrator",
+ "module": "Cheque",
+ "name": "Cheques Due Today",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "ref_doctype": "Cheque Entry",
+ "report_name": "Cheques Due Today",
+ "report_type": "Script Report",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Accounts User"
+  },
+  {
+   "role": "Accounts Manager"
+  }
+ ],
+ "timeout": 0
+}
