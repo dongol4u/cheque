@@ -1,8 +1,8 @@
 app_name = "cheque"
 app_title = "Cheque"
 app_publisher = "Hakem"
-app_description = "Cheque_app"
-app_email = "hakem@example.com"
+app_description = "Cheque lifecycle and accounting management for ERPNext"
+app_email = "dongol4u@gmail.com"
 app_license = "mit"
 
 # Apps

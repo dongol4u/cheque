@@ -1,9 +1,9 @@
 [project]
 name = "cheque"
 authors = [
-    { name = "Hakem", email = "hakem@example.com"}
+    { name = "Hakem", email = "dongol4u@gmail.com"}
 ]
-description = "Cheque_app"
+description = "Cheque lifecycle and accounting management for ERPNext"
 requires-python = ">=3.14"
 readme = "README.md"
 dynamic = ["version"]
