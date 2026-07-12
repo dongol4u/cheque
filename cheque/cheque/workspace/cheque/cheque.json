@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"id\":\"8PdptbeJAR\",\"type\":\"card\",\"data\":{\"card_name\":\"Transactions\",\"col\":4}},{\"id\":\"3g2h0EFen8\",\"type\":\"card\",\"data\":{\"card_name\":\"Settings\",\"col\":4}},{\"id\":\"8IttdAfHZm\",\"type\":\"card\",\"data\":{\"card_name\":\"Reports\",\"col\":4}}]",
+ "content": "[{\"id\":\"YOXtpe_maH\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Incoming Cheques</b></span>\",\"col\":12}},{\"id\":\"tYxZBiKngA\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Received\",\"col\":3}},{\"id\":\"hGUht2lvQB\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Under Collection\",\"col\":3}},{\"id\":\"98Bx5jCnf0\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bounced\",\"col\":3}},{\"id\":\"D7NmEPWjVI\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Collected\",\"col\":3}},{\"id\":\"7YkSY6698H\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Outgoing Cheques</b></span>\",\"col\":12}},{\"id\":\"7qjVvFP0Wa\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Issued\",\"col\":3}},{\"id\":\"ZeHKX4iwv8\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Delivered\",\"col\":3}},{\"id\":\"FuPw9PYqxP\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Presented\",\"col\":3}},{\"id\":\"kf7FV8-6zP\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Cleared\",\"col\":3}},{\"id\":\"9d2o4OQ4wa\",\"type\":\"paragraph\",\"data\":{\"text\":\"`\",\"col\":12}},{\"id\":\"OWwKUUoXXa\",\"type\":\"card\",\"data\":{\"card_name\":\"Operations\",\"col\":4}},{\"id\":\"RqCORtSul4\",\"type\":\"card\",\"data\":{\"card_name\":\"Reports\",\"col\":4}},{\"id\":\"uzYQMehgdq\",\"type\":\"card\",\"data\":{\"card_name\":\"Setup\",\"col\":4}}]",
  "creation": "2026-07-02 01:13:50.670682",
  "custom_blocks": [],
  "docstatus": 0,
@@ -17,7 +17,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Operations",
-   "link_count": 3,
+   "link_count": 2,
    "link_type": "DocType",
    "onboard": 0,
    "type": "Card Break"
@@ -46,7 +46,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Setup",
-   "link_count": 3,
+   "link_count": 5,
    "link_type": "DocType",
    "onboard": 0,
    "type": "Card Break"
@@ -96,56 +96,7 @@
    "is_query_report": 0,
    "label": "Cheque Settings",
    "link_count": 0,
-   "link_to": "Cheque Company Settings",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Accounting",
-   "link_count": 4,
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Card Break"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 1,
-   "label": "Journal Entry",
-   "link_count": 0,
-   "link_to": "Journal Entry",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Payment Reconciliation",
-   "link_count": 0,
-   "link_to": "Payment Reconciliation",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Bank Account",
-   "link_count": 0,
-   "link_to": "Bank Account",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Bank",
-   "link_count": 0,
-   "link_to": "Bank",
+   "link_to": "Cheque Settings",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
@@ -180,73 +131,82 @@
    "type": "Link"
   }
  ],
- "modified": "2026-07-02 02:10:38.918331",
+ "modified": "2026-07-12 21:24:08.547397",
  "modified_by": "Administrator",
  "module": "Cheque",
  "name": "Cheque",
- "number_cards": [
-  {
-    "label": "Total Collected",
-    "number_card_name": "Cheques Collected"
-  },
-  {
-    "label": "Total Cleared",
-    "number_card_name": "Cheques Cleared"
-  }
-],
+ "number_cards": [],
  "owner": "Administrator",
  "parent_page": "Accounting",
  "public": 1,
  "quick_lists": [],
- "roles": [
-  {
-    "role": "System Manager"
-  }
-],
+ "roles": [],
  "sequence_id": 23.0,
  "shortcuts": [
   {
-   "color": "Blue",
+   "color": "Grey",
    "doc_view": "List",
    "label": "Received",
    "link_to": "Cheque Entry",
-   "stats_filter": "[[\"Cheque Entry\",\"cheque_entry_type\",\"=\",\"Incoming\"],[\"Cheque Entry\",\"current_status\",\"=\",\"Received\"],[\"Cheque Entry\",\"docstatus\",\"=\",\"1\"]]",
+   "stats_filter": "[[\"Cheque Entry\",\"docstatus\",\"=\",\"1\",false],[\"Cheque Entry\",\"current_status\",\"=\",\"Received\",false],[\"Cheque Entry\",\"cheque_entry_type\",\"=\",\"Incoming\",false]]",
    "type": "DocType"
   },
   {
-   "color": "Red",
-   "doc_view": "List",
-   "label": "Issued",
-   "link_to": "Cheque Entry",
-   "stats_filter": "[[\"Cheque Entry\",\"cheque_entry_type\",\"=\",\"Outgoing\"],[\"Cheque Entry\",\"current_status\",\"=\",\"Issued\"],[\"Cheque Entry\",\"docstatus\",\"=\",\"1\"]]",
-   "type": "DocType"
-  },
-  {
-   "color": "Grey",
-   "doc_view": "List",
-   "label": "Presented",
-   "link_to": "Cheque Entry",
-   "stats_filter": "[[\"Cheque Entry\",\"cheque_entry_type\",\"=\",\"Outgoing\"],[\"Cheque Entry\",\"current_status\",\"=\",\"Presented\"],[\"Cheque Entry\",\"docstatus\",\"=\",\"1\"]]",
-   "type": "DocType"
-  },
-  {
-   "color": "Grey",
+   "color": "Blue",
    "doc_view": "List",
    "label": "Under Collection",
    "link_to": "Cheque Entry",
-   "stats_filter": "[[\"Cheque Entry\",\"cheque_entry_type\",\"=\",\"Incoming\"],[\"Cheque Entry\",\"current_status\",\"=\",\"Under Collection\"],[\"Cheque Entry\",\"docstatus\",\"=\",\"1\"]]",
+   "stats_filter": "[[\"Cheque Entry\",\"cheque_entry_type\",\"=\",\"Incoming\",false],[\"Cheque Entry\",\"docstatus\",\"=\",\"1\",false],[\"Cheque Entry\",\"current_status\",\"=\",\"Under Collection\",false]]",
+   "type": "DocType"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "List",
+   "label": "Bounced",
+   "link_to": "Cheque Entry",
+   "stats_filter": "[[\"Cheque Entry\",\"cheque_entry_type\",\"=\",\"Incoming\",false],[\"Cheque Entry\",\"docstatus\",\"=\",\"1\",false],[\"Cheque Entry\",\"current_status\",\"=\",\"Bounced\",false]]",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "label": "Collected",
+   "link_to": "Cheque Entry",
+   "stats_filter": "[[\"Cheque Entry\",\"cheque_entry_type\",\"=\",\"Incoming\",false],[\"Cheque Entry\",\"docstatus\",\"=\",\"1\",false],[\"Cheque Entry\",\"current_status\",\"=\",\"Collected\",false]]",
+   "type": "DocType"
+  },
+  {
+   "color": "Yellow",
+   "doc_view": "List",
+   "label": "Issued",
+   "link_to": "Cheque Entry",
+   "stats_filter": "[[\"Cheque Entry\",\"cheque_entry_type\",\"=\",\"Outgoing\",false],[\"Cheque Entry\",\"docstatus\",\"=\",\"1\",false],[\"Cheque Entry\",\"current_status\",\"=\",\"Issued\",false]]",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "label": "Delivered",
+   "link_to": "Cheque Entry",
+   "stats_filter": "[[\"Cheque Entry\",\"cheque_entry_type\",\"=\",\"Outgoing\",false],[\"Cheque Entry\",\"docstatus\",\"=\",\"1\",false],[\"Cheque Entry\",\"current_status\",\"=\",\"Delivered\",false]]",
    "type": "DocType"
   },
   {
    "color": "Pink",
    "doc_view": "List",
-   "label": "Bounced",
+   "label": "Presented",
    "link_to": "Cheque Entry",
-   "stats_filter": "[[\"Cheque Entry\",\"cheque_entry_type\",\"=\",\"Incoming\"],[\"Cheque Entry\",\"current_status\",\"=\",\"Bounced\"],[\"Cheque Entry\",\"docstatus\",\"=\",\"1\"]]",
+   "stats_filter": "[[\"Cheque Entry\",\"cheque_entry_type\",\"=\",\"Outgoing\",false],[\"Cheque Entry\",\"docstatus\",\"=\",\"1\",false],[\"Cheque Entry\",\"current_status\",\"=\",\"Presented\",false]]",
+   "type": "DocType"
+  },
+  {
+   "color": "Red",
+   "doc_view": "List",
+   "label": "Cleared",
+   "link_to": "Cheque Entry",
+   "stats_filter": "[[\"Cheque Entry\",\"cheque_entry_type\",\"=\",\"Outgoing\",false],[\"Cheque Entry\",\"docstatus\",\"=\",\"1\",false],[\"Cheque Entry\",\"current_status\",\"=\",\"Cleared\",false]]",
    "type": "DocType"
   }
  ],
-
- "title": "Cheque Management",
- "type": "Workspace"
+ "title": "Cheque"
 }
